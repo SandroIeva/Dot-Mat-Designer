@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Dot Matrix — Block Pattern Designer</title>
+<meta name="description" content="Create dot matrix patterns with layered blocks, seamless tiling, and export as PNG or SVG.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%237c3aed'/></svg>">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="layout" id="layout">
+
+  <!-- Mobile header bar -->
+  <div class="mobile-bar" id="mobileBar">
+    <div class="mobile-logo">DOT MATRIX</div>
+    <button class="mobile-toggle" id="togglePanel">☰ Controls</button>
+  </div>
+
+  <!-- Sidebar / Panel -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="logo">DOT MATRIX<span>Repeating Block Pattern</span></div>
+
+      <div class="st">Presets</div>
+      <div class="preset-row" id="presetRow">
+        <button class="pbtn" data-p="reference">Reference</button>
+        <button class="pbtn" data-p="tight">Tight</button>
+        <button class="pbtn" data-p="airy">Airy</button>
+        <button class="pbtn" data-p="hd">HD</button>
+        <button class="pbtn" data-p="warm">Warm</button>
+        <button class="pbtn" data-p="mono">Mono</button>
+      </div>
+      <div class="sep"></div>
+
+      <div class="st">Tile Grid</div>
+      <div class="ctrl"><label>Tile Size (dots)</label><div class="row"><input type="range" id="tileSize" min="8" max="32" value="16"><span class="val" id="v_tileSize">16×16</span></div></div>
+      <div class="ctrl"><label>Dot Spacing (px)</label><div class="row"><input type="range" id="spacing" min="14" max="44" value="26"><span class="val" id="v_spacing">26</span></div></div>
+      <div class="sep"></div>
+
+      <div class="st">Repeat</div>
+      <div class="ctrl"><label>Repeat X</label><div class="row"><input type="range" id="repeatX" min="1" max="8" value="4"><span class="val" id="v_repeatX">4</span></div></div>
+      <div class="ctrl"><label>Repeat Y</label><div class="row"><input type="range" id="repeatY" min="1" max="8" value="4"><span class="val" id="v_repeatY">4</span></div></div>
+      <div class="ctrl"><label>Tile Variation</label><div class="row"><input type="range" id="tileVar" min="0" max="100" value="35"><span class="val" id="v_tileVar">35%</span></div></div>
+      <label class="chk"><input type="checkbox" id="showBorder"> Show tile borders</label>
+      <div class="sep"></div>
+
+      <div class="st">Layer 1 — Large Bright Blocks</div>
+      <div class="lbox">
+        <div class="lt"><span class="ldot" style="background:#a78bfa"></span> Foreground</div>
+        <div class="ctrl"><label>Blocks per tile</label><div class="row"><input type="range" id="l1n" min="2" max="30" value="10"><span class="val" id="v_l1n">10</span></div></div>
+        <div class="ctrl"><label>Max Block W</label><div class="row"><input type="range" id="l1w" min="1" max="5" value="3"><span class="val" id="v_l1w">3</span></div></div>
+        <div class="ctrl"><label>Max Block H</label><div class="row"><input type="range" id="l1h" min="1" max="5" value="3"><span class="val" id="v_l1h">3</span></div></div>
+        <div class="ctrl"><label>Dot Size</label><div class="row"><input type="range" id="l1s" min="60" max="100" value="90"><span class="val" id="v_l1s">90%</span></div></div>
+        <div class="ctrl"><label>Opacity</label><div class="row"><input type="range" id="l1o" min="50" max="100" value="95"><span class="val" id="v_l1o">95%</span></div></div>
+      </div>
+
+      <div class="st">Layer 2 — Medium Blocks</div>
+      <div class="lbox">
+        <div class="lt"><span class="ldot" style="background:#7c3aed88"></span> Mid-layer</div>
+        <div class="ctrl"><label>Blocks per tile</label><div class="row"><input type="range" id="l2n" min="2" max="35" value="12"><span class="val" id="v_l2n">12</span></div></div>
+        <div class="ctrl"><label>Max Block W</label><div class="row"><input type="range" id="l2w" min="1" max="5" value="3"><span class="val" id="v_l2w">3</span></div></div>
+        <div class="ctrl"><label>Max Block H</label><div class="row"><input type="range" id="l2h" min="1" max="5" value="3"><span class="val" id="v_l2h">3</span></div></div>
+        <div class="ctrl"><label>Dot Size</label><div class="row"><input type="range" id="l2s" min="30" max="75" value="55"><span class="val" id="v_l2s">55%</span></div></div>
+        <div class="ctrl"><label>Opacity</label><div class="row"><input type="range" id="l2o" min="30" max="100" value="68"><span class="val" id="v_l2o">68%</span></div></div>
+      </div>
+
+      <div class="st">Layer 3 — Background</div>
+      <div class="lbox">
+        <div class="lt"><span class="ldot" style="background:#7c3aed33"></span> Small dim</div>
+        <div class="ctrl"><label>Dot Size</label><div class="row"><input type="range" id="l3s" min="8" max="40" value="20"><span class="val" id="v_l3s">20%</span></div></div>
+        <div class="ctrl"><label>Opacity</label><div class="row"><input type="range" id="l3o" min="5" max="50" value="22"><span class="val" id="v_l3o">22%</span></div></div>
+      </div>
+      <div class="sep"></div>
+
+      <div class="st">Style</div>
+      <div class="ctrl"><label>Dot Shape</label>
+        <div class="shape-row" id="shapeRow">
+          <button class="sbtn active" data-s="circle">Circle</button>
+          <button class="sbtn" data-s="square">Square</button>
+          <button class="sbtn" data-s="diamond">Diamond</button>
+        </div>
+      </div>
+      <div class="ctrl"><label>Color</label><div class="color-row" id="colorRow"></div></div>
+      <div class="ctrl"><label>Glow</label><div class="row"><input type="range" id="glow" min="0" max="20" value="8"><span class="val" id="v_glow">8</span></div></div>
+      <div class="ctrl"><label>Background</label>
+        <select id="bg">
+          <option value="#050508">Near Black</option>
+          <option value="#08081a">Dark Navy</option>
+          <option value="#0c0c0c">Charcoal</option>
+          <option value="#0a0814">Deep Violet</option>
+          <option value="#000000">Pure Black</option>
+        </select>
+      </div>
+      <div class="sep"></div>
+
+      <button class="btn-gen" id="btnGen">⟳ Generate New Pattern</button>
+      <div class="br">
+        <button class="b2" id="expTilePng">Tile PNG</button>
+        <button class="b2" id="expFullPng">Full PNG</button>
+      </div>
+      <div class="br">
+        <button class="b2" id="expTileSvg">Tile SVG</button>
+        <button class="b2" id="expFullSvg">Full SVG</button>
+      </div>
+      <div class="br">
+        <button class="b2" id="expTile4">Tile PNG 4×</button>
+      </div>
+
+      <div style="height:24px"></div>
+    </div>
+  </div>
+
+  <!-- Canvas viewport -->
+  <div class="viewport" id="vp">
+    <canvas id="mainCanvas"></canvas>
+    <div class="badge" id="badge"></div>
+    <div class="zc">
+      <button class="zb" id="zi">+</button>
+      <div class="zl" id="zl">100%</div>
+      <button class="zb" id="zo">−</button>
+      <button class="fb" id="zf">Fit</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/main.js"></script>
+</body>
+</html>
